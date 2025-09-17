@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CompraFácil+ — Sua loja rápida</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>.whatsapp-float{position:fixed;right:18px;bottom:18px;background:#25D366;color:white;padding:12px 14px;border-radius:50%;font-size:20px;z-index:2000;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,0.15)}.hero-video{width:100%;height:100%;object-fit:cover;border-radius:6px}</style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta name="description" content="Compra Fácil Plus - Moda, calçados e acessórios com até 15% OFF. Frete grátis a partir de R$499.">
+  <meta property="og:title" content="Compra Fácil Plus">
+  <meta property="og:description" content="As melhores marcas - Adidas, Nike, Puma, Lacoste. Descontos e promoções imperdíveis.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.comprafacilplus.com/">
+  <meta property="og:image" content="assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compra Fácil Plus">
+  <meta name="twitter:description" content="Descontos exclusivos em moda e acessórios.">
+  <meta name="twitter:image" content="assets/logo.svg">
+
+</head>
+<body>
+<div class="top-strip" style="background:#f5f5f5;padding:6px 0;text-align:center;font-weight:600">📞 Atendimento via WhatsApp: 8h às 20h</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="assets/logo.svg" alt="Compra Fácil Plus" style="height:42px" loading="lazy"></a>
+      
+    <div class="search-wrap"><button id="search-toggle" class="icon-btn" aria-label="Abrir busca">🔍</button><div id="search-box" class="search-box" style="display:none"><input id="site-search" placeholder="Buscar produtos..." aria-label="Buscar produtos"></div></div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#sec-masculino"><span class="icon">👔</span> Masculino</a></li>
+        <li><a href="#sec-calcados"><span class="icon">👟</span> Calçados</a></li>
+        <li><a href="#sec-acessorios"><span class="icon">⌚</span> Acessórios</a></li>
+        <li><a href="#sec-promocoes" class="promo-link"><span class="icon">🔥</span> Promoções</a></li>
+      </ul>
+    </nav>
+    
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+        <a class="whatsapp-float" href="https://wa.me/55119992213535" target="_blank" title="Fale conosco no WhatsApp">💬</a>
+        <button class="icon-btn" onclick="openCart()">🛒<span id="cart-badge" class="cart-badge" style="display:inline-block">0</span> <span id="cart-count">0</span></button>
+      </div>
+    </div>
+  
+    <button id="hamburger" class="hamburger" aria-label="Menu">&#9776;</button>
+    <div id="mobile-menu" class="mobile-menu">
+      <button id="close-mobile" class="close-mobile" aria-label="Fechar">✕</button>
+      <nav class="mobile-nav">
+        <ul>
+          <li><a href="#sec-masculino"><span class="icon">👔</span> Masculino</a></li>
+          <li><a href="#sec-calcados"><span class="icon">👟</span> Calçados</a></li>
+          <li><a href="#sec-acessorios"><span class="icon">⌚</span> Acessórios</a></li>
+          <li><a href="#sec-promocoes" class="promo-link"><span class="icon">🔥</span> Promoções</a></li>
+        </ul>
+      </nav>
+    </div>
+    </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner container">
+        <div class="hero-text">
+          <h1>15% de desconto<br><span>Coleção Outono Masculina</span></h1>
+          <p class="lead">Peças selecionadas com descontos imperdíveis. Promoção por tempo limitado.</p>
+          <div class="hero-ctas">
+            <button class="btn primary" onclick="scrollToProducts()">COMPRAR AGORA</button>
+            <button class="btn ghost" onclick="openPromo()">SAIBA MAIS</button>
+          </div>
+        </div>
+        <video class="hero-video" autoplay muted loop playsinline muted playsinline preload="metadata">
+  <source src="https://cdn.coverr.co/videos/coverr-fashion-models-walking-3845/1080p.mp4" type="video/mp4">
+</video>
+      
+    <div class="hero-video-wrapper">
+      <video autoplay muted loop playsinline class="hero-video-fullscreen" poster="assets/products/tenis_branco.jpg" muted playsinline preload="metadata">
+        <source src="assets/products/hero-video.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
+      </video>
+      M% de desconto</h1>
+        <p>Coleção Outono Masculina — descontos exclusivos em relógios, acessórios e calçados</p>
+        <div class="hero-buttons">
+          <a href="#sec-promocoes" class="btn primary">Comprar agora</a>
+          <a href="#carousel-tenis" class="btn ghost">Ver mais</a>
+        </div>
+      </div>
+    </div>
+
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits container">
+      <article class="benefit">
+        <div class="icon">🚚</div>
+        <h4>FRETE GRÁTIS</h4>
+        <p>Frete grátis a partir de R$499,00</p>
+      </article>
+      <article class="benefit">
+        <div class="icon">🏷️</div>
+        <h4>Atendimento via WhatsApp (8h–20h)</h4>
+        <p>Encontrou mais barato? Nós cobrimos.</p>
+      </article>
+      <article class="benefit">
+        <div class="icon">🏬</div>
+        <h4>Retirada: loja, estação de trem/metrô ou entrega via motoboy</h4>
+        <p>Compre online e retire na loja.</p>
+      </article>
+    </section>
+
+    <!-- Featured logos -->
+    <section class="featured container">
+      <h3>Marcas que você ama</div>
+    </section>
+
+    <!-- Carrosséis por categoria -->
+    <section class="categories container">
+      <h2>Relógios</h2>
+      <div class="carousel" id="carousel-relogios"></div>
+
+      <h2>Acessórios</h2>
+      <div class="carousel" id="carousel-acessorios"></div>
+
+      <h2>Tênis</h2>
+      <div class="carousel" id="carousel-tenis"></div>
+    </section>
+
+    <!-- Product highlights / top picks -->
+    <section id="products" class="product-section container">
+      <h2 class="section-title">Produtos em Destaque</h2>
+      <div id="product-grid" class="product-grid" aria-live="polite">
+        <!-- products rendered by js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Checkout modal -->
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+      <h3>Finalizar compra</h3>
+      <div id="checkout-summary"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" onclick="closeCheckout()">Fechar</button>
+        <button class="btn primary" onclick="placeOrder()">Pagar com Mercado Pago</button>
+      </div>
+    </div>
+  </div>
+
+  
+<footer class="site-footer">
+  <div class="footer-columns">
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p><a href="https://wa.me/55119992213535">+55 11 99221-3535 (WhatsApp)</a></p>
+      <p>Atendimento: 8h – 20h</p>
+    </div>
+    <div class="footer-col">
+      <h4>Endereço</h4>
+      <p>Rua Fictícia, 123 – Centro<br>São Paulo – SP</p>
+      <iframe src="https://www.google.com/maps?q=Av.+Paulista,+São+Paulo&output=embed" width="100%" height="120" style="border:0;"></iframe>
+    </div>
+    <div class="footer-col">
+      <h4>Siga-nos</h4>
+      <p class="socials">
+        <a href="https://instagram.com/sualoja" target="_blank"><img src="assets/icon-instagram.webp" alt="Instagram" width="28"></a>
+        <a href="https://facebook.com/sualoja" target="_blank"><img src="assets/icon-facebook.webp" alt="Facebook" width="28"></a>
+        <a href="https://x.com/sualoja" target="_blank"><img src="assets/icon-x.webp" alt="X" width="28"></a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p style="font-size:13px;color:#666">Quer um site como este? Entre em contato: +55 11 99221-3535</p>
+  </div>
+<div class="legal-links"><a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a></div>
+</footer>
+
+
+  <script src="js/app.js" defer></script>
+<a href="https://wa.me/5511992213535" class="whatsapp-btn" target="_blank" aria-label="Fale conosco no WhatsApp">💬</a>
+
+<div id="mobile-shortcuts" class="mobile-shortcuts" style="display:none"><a href="#top">🏠<span>Início</span></a><button id="ms-search">🔍</button><button id="ms-cart" data-has-badge="1">🛒</button><a href="https://wa.me/55119992213535">☎️<span>WhatsApp</span></a></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const cepInput = document.getElementById('checkout-cep');
+  const shippingDiv = document.getElementById('shipping-options');
+  if(cepInput){
+    cepInput.addEventListener('blur', function(){
+      const opts = window.calculateShipping ? window.calculateShipping(this.value) : [{service:'Correios - PAC',price:39.9,days:8},{service:'Transportadora Expressa',price:69.9,days:3},{service:'Motoboy (Uber/99) - sob consulta',price:0,days:1}];
+      if(!shippingDiv) return;
+      shippingDiv.innerHTML = '<h4>Opções de entrega</h4>' + opts.map(o=>`<div style="margin:8px 0;padding:8px;border:1px solid #eee;border-radius:8px"><label><input type="radio" name="shipping" value="${o.service}"> <strong>${o.service}</strong> — R$ ${Number(o.price).toFixed(2).replace('.',',')} — ${o.days} dias</label></div>`).join('') + '<p style="font-size:13px;color:#555">Motoboy: valor sob consulta via WhatsApp</p>';
+    });
+  }
+});
+</script>
+
+
+<div id="popup-cupom" class="popup-cupom">
+  <div class="popup-content">
+    <button id="popup-close" class="popup-close">×</button>
+    <h2>🎉 Bem-vindo!</h2>
+    <p>Ganhe <strong>10% de desconto</strong> na sua primeira compra.</p>
+    <p>Use o cupom: <strong>BEMVINDO10</strong></p>
+  </div>
+</div>
+
+
+<div class="whatsapp-float" id="whatsapp-btn"><div class="whatsapp-pulse"></div><a href="https://wa.me/55119992213535" style="color:white;font-size:22px;text-decoration:none">🤙</a></div>
+
+<button id="scroll-top" aria-label="Voltar ao topo">↑</button>
+
+<div id="add-confirm" class="add-confirm">Produto adicionado ao carrinho</div>
+</body>
+</html>

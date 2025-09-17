@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80">
+  <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1166bb"/><stop offset="1" stop-color="#11a862"/></linearGradient></defs>
+  <g transform="translate(12,12)">
+    <path d="M10 28h18l8 24h70l6-18H36" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="34" cy="56" r="4" fill="#1166bb"/><circle cx="74" cy="56" r="4" fill="#11a862"/>
+    <text x="110" y="36" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="28" fill="#0b2b3a">Compra Fácil</text>
+    <text x="110" y="60" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#11a862">Plus</text>
+  </g>
+</svg>

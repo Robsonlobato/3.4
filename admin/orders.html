@@ -1,0 +1,109 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel de Pedidos — CompraFácil+</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .admin-banner{background:#b71c1c;color:white;padding:12px;text-align:center;font-weight:700}
+    .admin-wrap{max-width:1100px;margin:18px auto;padding:0 16px}
+    table{width:100%;border-collapse:collapse;background:white}
+    th,td{padding:10px;border:1px solid #eee;text-align:left}
+    .status-pending{background:#fff3cd;color:#856404;padding:6px;border-radius:6px}
+    .status-paid{background:#d4edda;color:#155724;padding:6px;border-radius:6px}
+    .status-cancel{background:#f8d7da;color:#721c24;padding:6px;border-radius:6px}
+    .btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="admin-banner" id="admin-alert" style="display:none"></div>
+  <div class="admin-wrap">
+    <h1>Painel de Pedidos</h1>
+    <p><button class="btn" onclick="exportCSV()">Exportar CSV</button></p>
+    <table id="orders-table">
+      <thead><tr><th>ID</th><th>Cliente</th><th>Email</th><th>Telefone</th><th>Endereço</th><th>Valor</th><th>Status</th><th>Data</th><th>Ações</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="detail-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;padding:18px;">
+    <div style="background:white;padding:18px;border-radius:8px;max-width:700px;margin:0 auto;">
+      <button onclick="closeDetail()" style="float:right">Fechar</button>
+      <h3>Detalhes do pedido</h3>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <script>
+  async function fetchOrders(){
+    try{
+      const res = await fetch('/api/orders');
+      const data = await res.json();
+      if(data && data.orders){
+        renderTable(data.orders);
+      }
+    }catch(e){ console.error(e); }
+  }
+  function renderTable(orders){
+    const tbody = document.querySelector('#orders-table tbody');
+    tbody.innerHTML = '';
+    orders.forEach(o=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${o.id}</td><td>${o.customer.name||''}</td><td>${o.customer.email||''}</td><td>${o.customer.phone||''}</td><td>${o.customer.address||''}</td><td>R$ ${Number(o.total).toFixed(2).replace('.',',')}</td><td>${renderStatus(o.status)}</td><td>${o.created_at}</td><td><button onclick="viewDetail('${o.id}')">Ver detalhes</button></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+  function renderStatus(s){
+    if(!s) return '<span class="status-pending">Pendente</span>';
+    if(s==='paid' || s==='Pago') return '<span class="status-paid">Pago</span>';
+    if(s==='cancelled' || s==='cancel') return '<span class="status-cancel">Cancelado</span>';
+    return '<span class="status-pending">'+s+'</span>';
+  }
+  async function viewDetail(id){
+    const res = await fetch('/api/orders');
+    const data = await res.json();
+    const o = data.orders.find(x=>x.id===id);
+    if(!o) return alert('Pedido não encontrado');
+    const el = document.getElementById('detail-content');
+    el.innerHTML = '<p><strong>ID:</strong> '+o.id+'</p><p><strong>Cliente:</strong> '+(o.customer.name||'')+'</p><p><strong>Email:</strong> '+(o.customer.email||'')+'</p><p><strong>Telefone:</strong> '+(o.customer.phone||'')+'</p><p><strong>Endereço:</strong> '+(o.customer.address||'')+'</p><h4>Itens</h4><ul>'+ (o.items||[]).map(i=>'<li>'+i.title+' x'+i.quantity+' — R$ '+Number(i.unit_price).toFixed(2).replace('.',',')+'</li>').join('') +'</ul><p><strong>Total:</strong> R$ '+Number(o.total).toFixed(2).replace('.',',')+'</p>';
+    document.getElementById('detail-modal').style.display='flex';
+  }
+  function closeDetail(){ document.getElementById('detail-modal').style.display='none'; }
+  function exportCSV(){
+    fetch('/api/orders').then(r=>r.json()).then(data=>{
+      const rows = data.orders || [];
+      let csv = 'ID,Cliente,Email,Telefone,Endereco,Valor,Status,Data\n';
+      rows.forEach(rw=>{
+        csv += `"${rw.id}","${(rw.customer.name||'')}","${(rw.customer.email||'')}","${(rw.customer.phone||'')}","${(rw.customer.address||'')}","${Number(rw.total).toFixed(2)}","${rw.status||'Pendente'}","${rw.created_at}"\n`;
+      });
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'pedidos.csv'; a.click();
+    });
+  }
+
+  // Polling for new orders to show top alert (simple polling every 6s)
+  let lastCount = 0;
+  async function pollNew(){
+    try{
+      const res = await fetch('/api/orders');
+      const data = await res.json();
+      const arr = data.orders || [];
+      if(arr.length > lastCount){
+        const latest = arr[arr.length-1];
+        const banner = document.getElementById('admin-alert');
+        banner.textContent = '🔔 Novo pedido recebido de ' + (latest.customer.name||'') + ' — Total: R$ ' + Number(latest.total).toFixed(2).replace('.',',');
+        banner.style.display = 'block';
+        setTimeout(()=>{ banner.style.display='none'; }, 8000);
+        lastCount = arr.length;
+      }
+    }catch(e){ console.error(e); }
+    setTimeout(pollNew, 6000);
+  }
+  fetchOrders();
+  pollNew();
+  </script>
+</body>
+</html>
